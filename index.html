@@ -1,0 +1,14 @@
+def main():
+    """
+    Função principal do programa.
+    Lê o nome do usuário e exibe uma saudação personalizada.
+    """
+    print("=== Programa de Boas-Vindas ===")
+    nome = input("Qual é o seu nome? ").strip()  # remove espaços extras
+    
+    # Verifica se o usuário digitou algo
+    if nome:
+        print(f"\nOlá, {nome}! 😄 É um prazer te conhecer!")
+    else:
+        print("\nVocê não digitou seu nome! Tente novamente 😉")
+
