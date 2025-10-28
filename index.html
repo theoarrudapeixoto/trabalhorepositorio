@@ -1,20 +1,32 @@
-def main():
+def ler_nome():
     """
-    Função principal do programa.
-    Lê o nome do usuário e exibe uma saudação personalizada.
+    Lê o nome do usuário e retorna a string (ou None se usuário só apertou Enter).
+    Usa strip() para remover espaços extras.
     """
-    print("=== Programa de Boas-Vindas ===")
-    nome = input("Qual é o seu nome? ").strip()  # remove espaços extras
-    
-    # Verifica se o usuário digitou algo
+    try:
+        nome = input("Qual é o seu nome? ").strip()
+        return nome if nome else None
+    except EOFError:
+        # Caso o ambiente não permita input (raro), retornamos None
+        return None
+    except KeyboardInterrupt:
+        # Se o usuário pressionar Ctrl+C
+        print("\nExecução interrompida pelo usuário.")
+        return None
+
+def saudacao(nome):
+    """
+    Gera a mensagem de saudação conforme o nome.
+    """
     if nome:
-        print(f"\nOlá, {nome}! 😄 É um prazer te conhecer!")
+        return f"\nOlá, {nome}! 😄 É um prazer te conhecer!"
     else:
-        print("\nVocê não digitou seu nome! Tente novamente 😉")
+        return "\nVocê não digitou seu nome! Tente executar o programa novamente."
 
-        print("=== Programa de Boas-Vindas ===")
+def main():
+    print("=== Programa de Boas-Vindas ===")
+    nome = ler_nome()
+    print(saudacao(nome))
 
-nome = input("Qual é o seu nome? ")
-
-print(f"Olá, {nome}! É um prazer te conhecer!")
-
+if __name__ == "__main__":
+    main()
